@@ -15,3 +15,27 @@ def get_db():
 def index():    
     return "Class Attendance System"
 
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username")
+        password = request.form.get("password")
+         
+        if not username or not password:
+            return "Username and password are required"
+
+        hashed = generate_password_hash(password)
+
+        db = get_db()
+
+        try:
+            db.execute(
+                "INSERT INTO users (username, hash) VALUES (?, ?)",
+                (username, hashed)
+            )
+            db.commit()
+            return redirect("/login")
+        except sqlite3.IntegrityError:
+            return "Username already exists"
+
+    return render_template("register.html")
