@@ -15,7 +15,7 @@ def get_db():
 @app.route("/")
 @login_required
 def index():    
-    return "Class Attendance System"
+    return render_template("index.html")
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
