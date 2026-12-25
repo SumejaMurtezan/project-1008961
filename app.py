@@ -39,6 +39,8 @@ def register():
             return redirect("/login")
         except sqlite3.IntegrityError:
             return "Username already exists"
+        finally:
+            db.close()
 
     return render_template("register.html")
 
@@ -98,7 +100,8 @@ def new_student():
 
         except sqlite3.IntegrityError:
             return "Student number already exists"
-
+        finally:
+            db.close()
         # 3. Redirect to the student list.
         return redirect("/students")
 
