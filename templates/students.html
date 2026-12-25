@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1>My Students</h1>
+
+    <a href="/students/new">Add New Student</a><br><br>
+
+    {% for student in students %}
+        <p>
+            {{ student["student_number"] }} -
+            {{ student["full_name"] }}
+        </p>
+    {% else %}
+        <p>No students found.</p>
+    {% endfor %}
+{% endblock %}

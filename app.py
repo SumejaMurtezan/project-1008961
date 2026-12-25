@@ -74,3 +74,46 @@ def logout():
     session.clear()
     return redirect("/")
     
+
+@app.route("/students/new", methods=["GET", "POST"])
+@login_required
+def new_student():
+    if request.method == "POST":
+        student_number = request.form.get("student_number")
+        full_name = request.form.get("full_name")
+
+       # 1. Check that both fields are filled
+        if not student_number or not full_name:
+            return "Both fields are required"
+
+        # 2. Add student to the database
+        db = get_db()
+
+        try:
+            db.execute(
+                "INSERT INTO students (user_id, student_number, full_name) VALUES (?, ?, ?)",
+                (session["user_id"], student_number, full_name)
+            )
+            db.commit()
+
+        except sqlite3.IntegrityError:
+            return "Student number already exists"
+
+        # 3. Redirect to the student list.
+        return redirect("/students")
+
+    return render_template("new_student.html")
+
+
+@app.route("/students")
+@login_required
+def students():
+    db = get_db()
+
+    # Select only the students that belong to the logged-in teacher
+    rows = db.execute(
+        "SELECT * FROM students WHERE user_id = ?",
+        (session["user_id"],)
+    ).fetchall()
+
+    return render_template("students.html", students=rows)

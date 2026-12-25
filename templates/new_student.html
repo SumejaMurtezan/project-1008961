@@ -1,0 +1,11 @@
+
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1> Add student</h1>
+    <form action="/students/new" method="post">
+        <input name="student_number" type="text" placeholder="Student Number" required>
+        <input name="full_name" type="text" placeholder="Full Name" required>
+        <button type="submit">Add Student</button>
+    </form>
+{% endblock %}
