@@ -37,3 +37,9 @@ Each student and session belongs to a teacher through `user_id`. The attendance 
 - Students page: table with student number and full name, plus Edit and Delete buttons and an Add Student button.
 - Attendance page: list of students for one class session, with a Present/Absent choice next to each student and a Save button.
 - Summary page: each student's attendance percentage, with a red warning for anyone under 70%.
+
+## How to run
+First open the project in vs code and open the terminal.
+Install the required packages: `pip install -r requirements.txt`. 
+Create the database (first time only) `python -c "import sqlite3; sqlite3.connect('attendance.db').executescript(open('schema.sql').read())"`
+Start the application with `python -m flask run` and open http://127.0.0.1:5000 in chrome and register a new account.
