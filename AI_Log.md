@@ -14,6 +14,16 @@
 - Prompt: Help me write the register route.
 - Used: The structure of the register route and help finding an indentation error.
 - My changes: I wrote the register route myself, fixed the indentation error, and tested it in the browser.
+## 23 Dec 2026
+- Tool: Claude
+- Prompt: Help me with login, logout and the login_required decorator.
+- Used: Step-by-step instructions, code examples and explanations.
+- My changes: I typed the code myself following the instructions and tested login and logout in the browser.
+## 24 Dec 2026
+- Tool: Claude
+- Prompt: Help me show different menu links when the user is logged in.
+- Used: An example of the Jinja if/else block and help with running Flask in debug mode.
+- My changes: I typed the code into layout.html and tested the menu both logged in and logged out.
 ## 25 Dec 2026 
 - Tool: Claud
 - Prompt: Help me add students and show the student list.

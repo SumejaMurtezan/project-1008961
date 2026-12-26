@@ -81,8 +81,8 @@ def logout():
 @login_required
 def new_student():
     if request.method == "POST":
-        student_number = request.form.get("student_number")
-        full_name = request.form.get("full_name")
+        student_number = request.form.get("student_number","").strip()
+        full_name = request.form.get("full_name","").strip()
 
        # 1. Check that both fields are filled
         if not student_number or not full_name:
