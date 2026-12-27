@@ -27,5 +27,10 @@
 ## 25 Dec 2026 
 - Tool: Claud
 - Prompt: Help me add students and show the student list.
-- Used: A template example for the list, and a fix for the "database is locked" error (finally and db.close()).
+- Used: The structure of the two student routes, the INSERT query, the add-student form, a template example for the list, and a fix for the "database is locked" error (finally and db.close()).
 - My changes: I typed the code myself, wrote the SELECT query for the student list, displayed the students as paragraphs instead of a table, added a "No students found" message, and tested duplicate and new student numbers.
+## 26 Dec 2026
+- Tool: Claude
+- Prompt: Help me remove extra spaces from the student fields and check my README run instructions.
+- Used: An example and explanation of .strip() and default values in .get(), the list of steps to include, the command that creates the database, and small corrections.
+- My changes: I added .strip() to both student fields, tested it with empty spaces, and wrote the README run instructions in my own words.
