@@ -9,6 +9,7 @@
         <p>
             {{ student["student_number"] }} -
             {{ student["full_name"] }}
+            <a href="/students/{{ student['id'] }}/edit">Edit</a> 
         </p>
     {% else %}
         <p>No students found.</p>

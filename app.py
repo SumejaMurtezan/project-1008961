@@ -120,3 +120,37 @@ def students():
     ).fetchall()
 
     return render_template("students.html", students=rows)
+
+
+@app.route("/students/<int:student_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_student(student_id):
+    db = get_db()
+    student = db.execute(
+        "SELECT * FROM students WHERE id = ? AND user_id = ?",
+        (student_id, session["user_id"])
+    ).fetchone()
+    if student is None:
+        return "Student not found"
+
+    if request.method == "POST":
+        student_number = request.form.get("student_number","").strip()
+        full_name = request.form.get("full_name","").strip()
+
+        if not student_number or not full_name:
+            return "Both fields are required"
+        try:
+            db.execute(
+                "UPDATE students SET student_number = ?, full_name = ? WHERE id = ? AND user_id = ?",
+                (student_number, full_name, student_id, session["user_id"])
+            )
+            db.commit()
+        except sqlite3.IntegrityError:
+            return "Student number already exists"
+        finally:
+            db.close()
+        return redirect("/students")
+
+
+    return render_template("edit_student.html", student=student)
+

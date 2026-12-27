@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1> Edit student</h1>
+    <form action="/students/{{ student['id'] }}/edit" method="post">
+        <label for="student_number">Student number</label>
+        <input name="student_number" type="text" value="{{ student['student_number'] }}" required>
+        <label for="full_name">Full name</label>
+        <input name="full_name" type="text" value="{{ student['full_name'] }}" required>
+
+        <button type="submit">Save Student</button>
+    </form>
+{% endblock %}
