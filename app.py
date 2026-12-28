@@ -220,4 +220,24 @@ def attendance(session_id):
         (session["user_id"],)
     ).fetchall()
 
+    # 3. Save who attended
+    if request.method == "POST":
+        present_ids = request.form.getlist("present")
+
+        for student in students:
+            if str(student["id"]) in present_ids:
+                attended = 1            
+            else:
+                attended = 0
+
+            db.execute(
+                "INSERT OR REPLACE INTO attendance (student_id, session_id, attended) VALUES (?, ?, ?)",
+                (student["id"], session_id, attended)
+            )
+
+        db.commit()
+        db.close()
+        return redirect("/sessions")
+
     return render_template("attendance.html", class_session=class_session, students=students)
+
