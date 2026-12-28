@@ -41,5 +41,6 @@
 - My changes: I adapted the examples to my students table, typed the code myself, and tested editing, duplicate numbers and deleting in the browser.
 ## 28 Dec 2026
 - Tool: Claude
-- Prompt: Help me add sessions, attendance and the attendance summary.
-- My changes: I write the code myself, and tested everything in the browser with five students and two sessions.
+- Prompt: Help me add sessions, attendance, the summary and a sorting algorithm.
+- Used: Code templates with missing parts, the JOIN query, the steps of selection sort, and help with errors.
+- My changes: I filled in the missing parts, wrote the sorting function from the steps, typed the code myself, and tested it in the browser.

@@ -2,8 +2,6 @@ import sqlite3
 import os
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
-from helpers import login_required
-from helpers import login_required, calculate_percentage, needs_warning
 from helpers import login_required, calculate_percentage, needs_warning, sort_by_percentage
 
 app = Flask(__name__)
@@ -289,7 +287,7 @@ def summary():
             "warning": total > 0 and needs_warning(percentage)
         })
 
-    return render_template("summary.html", results=results)
-    
     # 3. Sort the students from the lowest to the highest percentage
     results = sort_by_percentage(results)
+
+    return render_template("summary.html", results=results)
