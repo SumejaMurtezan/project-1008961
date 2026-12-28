@@ -239,5 +239,15 @@ def attendance(session_id):
         db.close()
         return redirect("/sessions")
 
-    return render_template("attendance.html", class_session=class_session, students=students)
+    # 4. Find who is already marked as present
+    rows = db.execute(
+        "SELECT student_id FROM attendance WHERE session_id = ? AND attended = 1",
+        (session_id,)
+    ).fetchall()
+
+    already_present = []
+    for row in rows:
+        already_present.append(row["student_id"])
+
+    return render_template("attendance.html", class_session=class_session, students=students, already_present=already_present)
 

@@ -4,11 +4,11 @@
     <h1>Attendance: {{ class_session["title"] }}</h1>
 
     <form method="post">{% for student in students %}
-            <label>
-                <input type="checkbox" name="present" value="{{ student['id'] }}">
+            <label><input type="checkbox" name="present" value="{{ student['id'] }}" {% if student['id'] in already_present %}checked{% endif %}>
                 {{ student["full_name"] }} - {{ student["student_number"] }}
             </label><br>
         {% endfor %}
+
         <button type="submit">Save Attendance</button>
     </form>
 {% endblock %}
