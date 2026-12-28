@@ -4,6 +4,7 @@ from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from helpers import login_required
 from helpers import login_required, calculate_percentage, needs_warning
+from helpers import login_required, calculate_percentage, needs_warning, sort_by_percentage
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
@@ -289,3 +290,6 @@ def summary():
         })
 
     return render_template("summary.html", results=results)
+    
+    # 3. Sort the students from the lowest to the highest percentage
+    results = sort_by_percentage(results)

@@ -19,3 +19,13 @@ def calculate_percentage(attended, total):
 
 def needs_warning(percentage):
     return percentage < 70
+
+def sort_by_percentage(results):
+    n = len(results)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if results[j]["percentage"] < results[min_index]["percentage"]:
+                min_index = j
+        results[i], results[min_index] = results[min_index], results[i]
+    return results
