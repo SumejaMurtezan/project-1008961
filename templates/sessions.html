@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1>My Sessions</h1>
+
+    <a href="/sessions/new">Add New Session</a><br><br>
+
+    {% for session_row in sessions %}
+        <p>
+            {{ session_row["title"] }} -
+            {{ session_row["session_date"] }}
+        </p>
+    {% else %}
+        <p>No sessions found.</p>
+    {% endfor %}
+{% endblock %}

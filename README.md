@@ -27,7 +27,8 @@ Each student and session belongs to a teacher through `user_id`. The attendance 
 - `/students/new` (GET, POST): display the add-student form and save a new student record.
 - `/students/<id>/edit` (GET, POST): edit a student's details.
 - `/students/<id>/delete` (POST): delete a student.
-- `/sessions` (GET, POST): view scheduled or past sessions and create a new session.
+- `/sessions` (GET): list all class sessions, newest first.
+- `/sessions/new` (GET, POST): display the add-session form and save a new session.
 - `/attendance/<session_id>` (GET, POST): shows all students for a session and saves who attended.
 - `/summary` (GET): shows each student's attendance percentage and a warning below 70%.
 

@@ -34,3 +34,8 @@
 - Prompt: Help me remove extra spaces from the student fields and check my README run instructions.
 - Used: An example and explanation of .strip() and default values in .get(), the list of steps to include, the command that creates the database, and small corrections.
 - My changes: I added .strip() to both student fields, tested it with empty spaces, and wrote the README run instructions in my own words.
+## 27-28 Dec 2026
+- Tool: Claude
+- Prompt: Help me add edit and delete for students.
+- Used: Example routes for a books table, a fill-in template for the UPDATE code, help with indentation, and an explanation of labels and why delete uses POST.
+- My changes: I adapted the examples to my students table, typed the code myself, and tested editing, duplicate numbers and deleting in the browser.

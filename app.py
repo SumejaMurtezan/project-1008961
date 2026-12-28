@@ -165,3 +165,40 @@ def delete_student(student_id):
     db.commit()
     db.close()
     return redirect("/students")
+
+@app.route("/sessions/new", methods=["GET", "POST"])
+@login_required
+def new_session():
+    if request.method == "POST":
+        title = request.form.get("title","").strip()
+        session_date = request.form.get("session_date","").strip()
+        # 1. Check that both fields are filled
+        if not title or not session_date:
+            return "Both fields are required"
+
+        # 2 Add session to the database
+        db = get_db()
+        db.execute(
+            "INSERT INTO sessions (user_id, title, session_date) VALUES (?, ?, ?)",
+            (session["user_id"], title, session_date)
+        )
+        db.commit()
+        db.close()
+        # 3. Redirect to the session list.
+
+        return redirect("/sessions")
+
+    return render_template("new_session.html")
+
+@app.route("/sessions")
+@login_required
+def sessions():
+    db = get_db()
+
+    # Select only the sessions that belong to the logged-in teacher
+    rows = db.execute(
+        "SELECT * FROM sessions WHERE user_id = ? ORDER BY session_date DESC",
+        (session["user_id"],)
+    ).fetchall()
+
+    return render_template("sessions.html", sessions=rows)

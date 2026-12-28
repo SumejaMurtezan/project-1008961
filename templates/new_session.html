@@ -1,0 +1,13 @@
+
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1> Add session</h1>
+    <form action="/sessions/new" method="post">
+        <label for="title">Session Name:</label>
+        <input name="title" type="text" placeholder="Session Name" id="title" required>
+        <label for="session_date">Session Date:</label>
+        <input name="session_date" type="date" id="session_date" required>
+        <button type="submit">Add Session</button>
+    </form>
+{% endblock %}
