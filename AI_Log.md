@@ -25,7 +25,7 @@
 - Used: An example of the Jinja if/else block and help with running Flask in debug mode.
 - My changes: I typed the code into layout.html and tested the menu both logged in and logged out.
 ## 25 Dec 2026 
-- Tool: Claud
+- Tool: Claude
 - Prompt: Help me add students and show the student list.
 - Used: The structure of the two student routes, the INSERT query, the add-student form, a template example for the list, and a fix for the "database is locked" error (finally and db.close()).
 - My changes: I typed the code myself, wrote the SELECT query for the student list, displayed the students as paragraphs instead of a table, added a "No students found" message, and tested duplicate and new student numbers.

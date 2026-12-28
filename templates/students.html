@@ -11,6 +11,9 @@
             {{ student["full_name"] }}
             <a href="/students/{{ student['id'] }}/edit">Edit</a> 
         </p>
+        <form action="/students/{{ student['id'] }}/delete" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+        </form>
     {% else %}
         <p>No students found.</p>
     {% endfor %}

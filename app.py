@@ -154,3 +154,14 @@ def edit_student(student_id):
 
     return render_template("edit_student.html", student=student)
 
+@app.route("/students/<int:student_id>/delete", methods=["POST"])
+@login_required
+def delete_student(student_id):
+    db = get_db()
+    db.execute(
+        "DELETE FROM students WHERE id = ? AND user_id = ?",
+        (student_id, session["user_id"])
+    )
+    db.commit()
+    db.close()
+    return redirect("/students")
