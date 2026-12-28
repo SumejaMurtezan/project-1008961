@@ -3,6 +3,7 @@ import os
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from helpers import login_required
+from helpers import login_required, calculate_percentage, needs_warning
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
@@ -251,3 +252,40 @@ def attendance(session_id):
 
     return render_template("attendance.html", class_session=class_session, students=students, already_present=already_present)
 
+@app.route("/summary")
+@login_required
+def summary():
+    db = get_db()
+
+    # 1. Count the sessions and attended sessions of each student
+    rows = db.execute(
+        """
+        SELECT students.student_number, students.full_name,
+               COUNT(attendance.id) AS total,
+               SUM(attendance.attended) AS attended
+        FROM students
+        LEFT JOIN attendance ON attendance.student_id = students.id
+        WHERE students.user_id = ?
+        GROUP BY students.id
+        """,
+        (session["user_id"],)
+    ).fetchall()
+    db.close()
+
+    # 2. Calculate the percentage of each student
+    results = []
+    for row in rows:
+        total = row["total"]
+        attended = row["attended"] or 0
+        percentage = calculate_percentage(attended, total)
+
+        results.append({
+            "student_number": row["student_number"],
+            "full_name": row["full_name"],
+            "attended": attended,
+            "total": total,
+            "percentage": percentage,
+            "warning": total > 0 and needs_warning(percentage)
+        })
+
+    return render_template("summary.html", results=results)
