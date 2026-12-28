@@ -202,3 +202,22 @@ def sessions():
     ).fetchall()
 
     return render_template("sessions.html", sessions=rows)
+
+@app.route("/attendance/<int:session_id>", methods=["GET", "POST"])
+@login_required
+def attendance(session_id):
+    db = get_db()
+    # 1 Find the class session of the logged-in teacher
+    class_session = db.execute(
+        "SELECT * FROM sessions WHERE id = ? AND user_id = ?",
+        (session_id, session["user_id"])
+    ).fetchone()
+    if class_session is None:
+        return "Session not found"
+    # 2 Get all students of the logged-in teacher
+    students = db.execute(
+        "SELECT * FROM students WHERE user_id = ?",
+        (session["user_id"],)
+    ).fetchall()
+
+    return render_template("attendance.html", class_session=class_session, students=students)

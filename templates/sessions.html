@@ -9,6 +9,7 @@
         <p>
             {{ session_row["title"] }} -
             {{ session_row["session_date"] }}
+            <a href="/attendance/{{ session_row['id'] }}">Take Attendance</a>
         </p>
     {% else %}
         <p>No sessions found.</p>
