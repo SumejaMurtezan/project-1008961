@@ -4,17 +4,22 @@
     <h1>My Students</h1>
 
     <a href="/students/new">Add New Student</a><br><br>
+    <label for="search">Search:</label>
+    <input id="search" type="text" placeholder="Name or number">
 
     {% for student in students %}
-        <p>
-            {{ student["student_number"] }} -
-            {{ student["full_name"] }}
-            <a href="/students/{{ student['id'] }}/edit">Edit</a> 
-        </p>
-        <form action="/students/{{ student['id'] }}/delete" method="post" style="display:inline;">
+        <div class="student-row">
+            <p>
+                <span class="student-info">{{ student["student_number"] }} - {{ student["full_name"] }}</span>
+                <a href="/students/{{ student['id'] }}/edit">Edit</a>
+            </p>
+            <form action="/students/{{ student['id'] }}/delete" method="post" style="display:inline;">
                 <button type="submit">Delete</button>
-        </form>
+            </form>
+        </div>
     {% else %}
         <p>No students found.</p>
     {% endfor %}
+
+    <script src="/static/search.js"></script>
 {% endblock %}
