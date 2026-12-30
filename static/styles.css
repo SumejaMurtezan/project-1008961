@@ -1,0 +1,84 @@
+/* General page style */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F5EDE3;   
+    color: #1a1a1a;             
+}
+
+/* Navigation bar */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 20px;
+    background-color: #660033; 
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Page content */
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* Links inside the page */
+main a {
+    color: #660033;
+}
+
+/* One student per row */
+.student-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 15px;
+    margin-top: 10px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* Form fields and buttons */
+input[type="text"],
+input[type="password"],
+input[type="date"] {
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+}
+
+button {
+    padding: 8px 14px;
+    background-color: #660033;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* Summary table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Attendance below 70% */
+.warning {
+    color: #c00000; }

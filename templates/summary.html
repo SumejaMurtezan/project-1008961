@@ -20,8 +20,7 @@
                     <td>{{ result["full_name"] }}</td>
                     <td>{{ result["attended"] }} / {{ result["total"] }}</td>
                     <td>{{ result["percentage"] }}%</td>
-                    <td>{% if result["warning"] %}<strong>Below 70%</strong>{% else %}OK{% endif %}</td>
-                </tr>
+                    <td>{% if result["warning"] %}<strong class="warning">Below 70%</strong>{% else %}OK{% endif %}</td>
             {% endfor %}
         </tbody>
     </table>
