@@ -59,3 +59,7 @@ I made a separate `attendance` table because one student can have attendance for
 The student number is unique for each teacher, so two teachers can have the same student, but one teacher cannot add the same student twice.
 I chose selection sort because it was one of the sorting methods I learned. It finds the student with the lowest percentage and puts them first. Then it does the same with the rest, until all students are sorted.
 The warning limit is 70% because our university requires 70% attendance. I also think that a student who misses more than 30% of the classes needs a warning.
+
+## Demo video
+ https://youtu.be/VuPdd-EmV50
+ 
