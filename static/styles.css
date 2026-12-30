@@ -82,3 +82,28 @@ td {
 /* Attendance below 70% */
 .warning {
     color: #c00000; }
+
+/* Each form field on its own line */
+form input[type="text"],
+form input[type="password"],
+form input[type="date"] {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+    margin: 5px 0 15px;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    main {
+        margin: 0;
+        padding: 10px;
+    }
+
+    th,
+    td {
+        padding: 5px;
+        font-size: 13px;
+    }
+}
