@@ -8,7 +8,7 @@ CREATE TABLE students (
     user_id INTEGER NOT NULL,
     student_number TEXT NOT NULL,
     full_name TEXT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id) 
+    FOREIGN KEY (user_id) REFERENCES users(id), 
     UNIQUE (user_id, student_number)
 );
 CREATE TABLE sessions(

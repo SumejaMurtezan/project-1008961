@@ -40,22 +40,22 @@ Start the application with `python -m flask run` and open http://127.0.0.1:5000 
 
 ## Files
 
-- `app.py`: Contains the main code of the project. It has routes for login, register, adding students, editing and deleting students, and attendance.
-- `helpers.py`: Contains the functions I created for the project.
-  - `login_required` checks if the user is logged in.
-  - `calculate_percentage` calculates how much attendance a student has.
-  - `needs_warning` checks if a student's attendance is below 70%.
-  - `sort_by_percentage` sorts the students by their attendance percentage.
+- `app.py`: Contains the main code of the project. It has the routes for register, login, students, class sessions, attendance and the summary.
+- `helpers.py`: Contains the helper functions of the project.
+  - `login_required` checks if the user is logged in. It is based on CS50 Finance.
+  - `calculate_percentage` calculates the attendance percentage of a student.
+  - `needs_warning` checks if the percentage is below 70%.
+  - `sort_by_percentage` sorts the students by their percentage.
 - `schema.sql`: Creates the database tables.
-- `templates/`: Contains all the HTML pages. `layout.html` has the main layout and navigation bar used on the other pages.
-- `static/styles.css`: Contains the CSS code for the colours, buttons, tables, forms, and general design of the website.
-- `static/search.js`: Makes it possible to search and filter students while typing.
-- `requirements.txt`: Contains the Python packages needed to run the project.
-- `AI_Log.md`: Contains information about how I used AI during the project and what I changed by myself.
+- `templates/`: Contains all the HTML pages. `layout.html` has the navigation bar that the other pages use.
+- `static/styles.css`: Contains the colours, buttons, tables, forms and the design for phones.
+- `static/search.js`: Filters the students while the user is typing.
+- `requirements.txt`: Contains the packages needed to run the project.
+- `AI_Log.md`: Shows how I used AI and what I changed myself.
 
 ## Design decisions
 
-I made a separate `attendance` table because one student can have attendance records for many different dates. This makes it easier to save and manage attendance.
-The student number is unique for each teacher. This means that two teachers can have students with the same student number.
-I chose selection sort because it was one of the sorting methods I learned and wanted to use it in my project. It finds the student with the lowest attendance percentage and moves them to the correct position. It continues until all students are sorted.
-The warning limit is 70% because I wanted the system to show a warning when a student's attendance goes below this percentage.
+I made a separate `attendance` table because one student can have attendance for many class sessions. This makes it easier to save and manage.
+The student number is unique for each teacher, so two teachers can have the same student, but one teacher cannot add the same student twice.
+I chose selection sort because it was one of the sorting methods I learned. It finds the student with the lowest percentage and puts them first. Then it does the same with the rest, until all students are sorted.
+The warning limit is 70% because our university requires 70% attendance. I also think that a student who misses more than 30% of the classes needs a warning.
