@@ -44,3 +44,8 @@
 - Prompt: Help me add sessions, attendance, the summary and a sorting algorithm.
 - Used: Code templates with missing parts, the JOIN query, the steps of selection sort, and help with errors.
 - My changes: I filled in the missing parts, wrote the sorting function from the steps, typed the code myself, and tested it in the browser.
+## 30 Dec 2026
+- Tool: Claude
+- Prompt: Help me add a live search and style the pages.
+- Used: Help me correct my HTML code.
+- My changes: I typed the javascript and css code myself, chose the colours, and tested the search and the pages in the browser.

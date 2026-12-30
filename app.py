@@ -158,6 +158,12 @@ def edit_student(student_id):
 @login_required
 def delete_student(student_id):
     db = get_db()
+    # Delete the attendance records of this student first
+    db.execute(
+        "DELETE FROM attendance WHERE student_id IN (SELECT id FROM students WHERE id = ? AND user_id = ?)",
+        (student_id, session["user_id"])
+    )
+    # Then delete the student
     db.execute(
         "DELETE FROM students WHERE id = ? AND user_id = ?",
         (student_id, session["user_id"])
