@@ -24,7 +24,7 @@ def register():
         password = request.form.get("password")
          
         if not username or not password:
-            return "Username and password are required"
+            return render_template("error.html", message="Username and password are required")
 
         hashed = generate_password_hash(password)
 
@@ -38,7 +38,7 @@ def register():
             db.commit()
             return redirect("/login")
         except sqlite3.IntegrityError:
-            return "Username already exists"
+            return render_template("error.html", message="Username already exists")
         finally:
             db.close()
 
@@ -52,7 +52,7 @@ def login():
 
         # 1.Check if the fields are empty.
         if not username or not password:
-            return "Username and password are required"
+            return render_template("error.html", message="Username and password are required")
 
         # 2.Find the user in the database.
         db = get_db()
@@ -63,7 +63,7 @@ def login():
 
         # 3. Check if the user exists and if the password is correct.
         if user is None or not check_password_hash(user["hash"], password):
-            return "Invalid username or password"
+            return render_template("error.html", message="Invalid username or password")
 
         # 4. Store the user in the session and redirect to the home page.
         session["user_id"] = user["id"]
@@ -86,7 +86,7 @@ def new_student():
 
        # 1. Check that both fields are filled
         if not student_number or not full_name:
-            return "Both fields are required"
+            return render_template("error.html", message="Both fields are required")
 
         # 2. Add student to the database
         db = get_db()
@@ -99,7 +99,7 @@ def new_student():
             db.commit()
 
         except sqlite3.IntegrityError:
-            return "Student number already exists"
+            return render_template("error.html", message="Student number already exists")
         finally:
             db.close()
         # 3. Redirect to the student list.
@@ -131,14 +131,14 @@ def edit_student(student_id):
         (student_id, session["user_id"])
     ).fetchone()
     if student is None:
-        return "Student not found"
+        return render_template("error.html", message="Student not found")
 
     if request.method == "POST":
         student_number = request.form.get("student_number","").strip()
         full_name = request.form.get("full_name","").strip()
 
         if not student_number or not full_name:
-            return "Both fields are required"
+            return render_template("error.html", message="Both fields are required")
         try:
             db.execute(
                 "UPDATE students SET student_number = ?, full_name = ? WHERE id = ? AND user_id = ?",
@@ -146,7 +146,7 @@ def edit_student(student_id):
             )
             db.commit()
         except sqlite3.IntegrityError:
-            return "Student number already exists"
+            return render_template("error.html", message="Student number already exists")
         finally:
             db.close()
         return redirect("/students")
@@ -180,7 +180,7 @@ def new_session():
         session_date = request.form.get("session_date","").strip()
         # 1. Check that both fields are filled
         if not title or not session_date:
-            return "Both fields are required"
+            return render_template("error.html", message="Both fields are required")
 
         # 2 Add session to the database
         db = get_db()
@@ -219,7 +219,7 @@ def attendance(session_id):
         (session_id, session["user_id"])
     ).fetchone()
     if class_session is None:
-        return "Session not found"
+        return render_template("error.html", message="Session not found")
     # 2 Get all students of the logged-in teacher
     students = db.execute(
         "SELECT * FROM students WHERE user_id = ?",
