@@ -6,9 +6,10 @@ CREATE TABLE users (
 CREATE TABLE students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
-    student_number TEXT NOT NULL UNIQUE,
+    student_number TEXT NOT NULL,
     full_name TEXT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) 
+    UNIQUE (user_id, student_number)
 );
 CREATE TABLE sessions(
     id INTEGER PRIMARY KEY AUTOINCREMENT,

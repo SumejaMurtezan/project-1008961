@@ -46,6 +46,6 @@
 - My changes: I filled in the missing parts, wrote the sorting function from the steps, typed the code myself, and tested it in the browser.
 ## 30 Dec 2026
 - Tool: Claude
-- Prompt: Help me add a live search and style the pages.
-- Used: Help me correct my HTML code.
-- My changes: I typed the javascript and css code myself, chose the colours, and tested the search and the pages in the browser.
+- Prompt: Help me with live search, CSS, deleting attendance and an error page.
+- Used: Examples for the JavaScript, CSS, DELETE query and error page, and corrections to my code.
+- My changes: I typed the code into my project myself, chose the colours, replaced the error messages in app.py, and tested everything in the browser.
